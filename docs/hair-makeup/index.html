@@ -28,7 +28,7 @@
   .stat-num{font-family:var(--font-display);font-size:28px;font-weight:400;color:var(--orange);line-height:1;}
   .stat-label{font-family:var(--font-body);font-size:8px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--charcoal);opacity:0.6;}
   .stat-divider{width:1px;height:36px;background:#E0D8D0;}
-  .section-bar{background:var(--blush);padding:9px 48px;font-family:var(--font-body);font-size:9px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--terra);}
+  .section-bar{background:#F6F7F8;padding:9px 48px;font-family:var(--font-body);font-size:9px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#4A4A4A;}
   .content{padding:28px 48px 36px;}
   .location-label{font-family:var(--font-body);font-size:9px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--terra);margin-bottom:14px;}
   .location-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:8px;}
@@ -42,7 +42,7 @@
   .timing-strip{background:var(--linen);border-radius:2px;padding:14px 20px;margin-bottom:20px;display:flex;gap:24px;align-items:center;flex-wrap:wrap;}
   .timing-strip .field{margin-bottom:0;flex:1;min-width:130px;}
   .services-table{width:100%;border-collapse:collapse;margin-bottom:8px;font-size:12px;}
-  .services-table th{background:var(--charcoal);color:white;font-family:var(--font-body);font-size:8px;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:10px 12px;text-align:left;}
+  .services-table th{background:#F47E22;color:white;font-family:var(--font-body);font-size:8px;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:10px 12px;text-align:left;}
   .services-table th:first-child{width:32px;text-align:center;}
   .services-table td{padding:5px 8px;border-bottom:1px solid #EEEBE6;vertical-align:middle;}
   .services-table tr:nth-child(even) td{background:#FDFAF7;}
@@ -58,6 +58,7 @@
   .notes-label{font-family:var(--font-body);font-size:9px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#AAAAAA;margin-bottom:8px;display:block;}
   .notes-box{border:1px solid #D8D8D8;background:#F7F7F7;border-radius:2px;padding:10px 14px;}
   .notes-box textarea{border:none;background:transparent;font-family:var(--font-body);font-size:12px;font-style:italic;color:var(--charcoal);width:100%;resize:none;outline:none;line-height:1.6;overflow:hidden;}
+  .location-grid.one{grid-template-columns:1fr;}
   .spacer{height:24px;} .spacer-sm{height:14px;}
   .doc-footer{background:var(--linen);border-top:1px solid #DDD5C8;padding:12px 48px;display:flex;justify-content:space-between;align-items:center;}
   .footer-text{font-family:var(--font-body);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(74,74,74,0.4);}
@@ -81,87 +82,64 @@
     </div>
   </div>
 
+
   <div class="stat-bar">
-    <div class="stat-item"><div class="stat-num" id="statHair">0</div><div class="stat-label">Hair Services</div></div>
-    <div class="stat-divider"></div>
-    <div class="stat-item"><div class="stat-num" id="statMakeup">0</div><div class="stat-label">Makeup Services</div></div>
-    <div class="stat-divider"></div>
     <div class="stat-item"><div class="stat-num" id="statBoth">0</div><div class="stat-label">Hair &amp; Makeup</div></div>
+    <div class="stat-divider"></div>
+    <div class="stat-item"><div class="stat-num" id="statHair">0</div><div class="stat-label">Hair Only</div></div>
+    <div class="stat-divider"></div>
+    <div class="stat-item"><div class="stat-num" id="statMakeup">0</div><div class="stat-label">Makeup Only</div></div>
+    <div class="stat-divider"></div>
+    <div class="stat-item"><div class="stat-num" id="statRehearsal">0</div><div class="stat-label">Rehearsal</div></div>
     <div class="stat-divider"></div>
     <div class="stat-item"><div class="stat-num" id="statAdditional">0</div><div class="stat-label">Additional Services</div></div>
     <div class="stat-divider"></div>
     <div class="stat-item"><div class="stat-num" id="statTotal">0</div><div class="stat-label">Total People</div></div>
   </div>
 
-  <div class="section-bar">Getting Ready Locations</div>
+  <div class="section-bar">Getting Ready Location</div>
   <div class="content">
-    <p class="location-label">Event Day or Before</p>
-    <div class="location-grid">
+    <div class="location-grid one">
       <div class="location-card">
-        <div class="location-card-title">Location 1</div>
         <div class="field"><span class="field-label">Venue / Room Name</span><input class="field-input" id="loc1Venue" type="text" placeholder="e.g. Bridal Suite, Parker Palm Springs"></div>
         <div class="field"><span class="field-label">Address</span><input class="field-input" id="loc1Address" type="text" placeholder="Full address"></div>
         <div class="field-row">
           <div class="field"><span class="field-label">Services Start</span><input class="field-input" id="loc1Start" type="text" placeholder="e.g. 7:00 am"></div>
           <div class="field"><span class="field-label">Must Be Done By</span><input class="field-input" id="loc1By" type="text" placeholder="e.g. 1:00 pm"></div>
         </div>
-        <div class="field"><span class="field-label">Notes</span><input class="field-input" id="loc1Notes" type="text" placeholder="Parking, access, elevator, etc."></div>
-      </div>
-      <div class="location-card">
-        <div class="location-card-title">Location 2 <span style="font-size:9px;opacity:0.5;font-weight:400;">(if applicable)</span></div>
-        <div class="field"><span class="field-label">Venue / Room Name</span><input class="field-input" id="loc2Venue" type="text" placeholder="e.g. Groom's Suite"></div>
-        <div class="field"><span class="field-label">Address</span><input class="field-input" id="loc2Address" type="text" placeholder="Full address or Same venue"></div>
-        <div class="field-row">
-          <div class="field"><span class="field-label">Services Start</span><input class="field-input" id="loc2Start" type="text" placeholder="e.g. 8:00 am"></div>
-          <div class="field"><span class="field-label">Must Be Done By</span><input class="field-input" id="loc2By" type="text" placeholder="e.g. 12:00 pm"></div>
-        </div>
-        <div class="field"><span class="field-label">Notes</span><input class="field-input" id="loc2Notes" type="text" placeholder="Parking, access, elevator, etc."></div>
+        <div class="field"><span class="field-label">Notes</span><input class="field-input" id="loc1Notes" type="text" placeholder="Parking, access, elevator, etc. If there is a second location, add its venue and address here."></div>
       </div>
     </div>
   </div>
 
-  <div class="section-bar">Hair Services</div>
+  <div class="section-bar">Hair &amp; Makeup Services</div>
   <div class="content">
     <div class="timing-strip">
-      <div class="field"><span class="field-label">Hair Artist / Vendor</span><input class="field-input" id="hairVendor" type="text" placeholder="Name or company"></div>
-      <div class="field"><span class="field-label">Services Start</span><input class="field-input" id="hairStart" type="text" placeholder="e.g. 7:00 am"></div>
-      <div class="field"><span class="field-label">Must Be Done By</span><input class="field-input" id="hairBy" type="text" placeholder="e.g. 12:00 pm"></div>
-      <div class="field"><span class="field-label">Location</span><input class="field-input" id="hairLoc" type="text" placeholder="Location 1 or 2"></div>
+      <div class="field"><span class="field-label">Hair / Makeup Artist or Vendor</span><input class="field-input" id="vendor" type="text" placeholder="Name or company"></div>
     </div>
-    <table class="services-table"><thead><tr><th>#</th><th>Name</th><th>Role</th><th>Style / Notes</th><th>Trial?</th><th>Location</th></tr></thead><tbody id="hairBody"></tbody></table>
-    <button class="add-row-btn" onclick="addRow('hair')">+ Add person</button>
-    <div class="spacer"></div>
-    <div class="notes-wrap"><span class="notes-label">Hair Notes</span><div class="notes-box"><textarea id="hairNotes" rows="2" placeholder="Vendor instructions, style references, allergies, special requests..."></textarea></div></div>
+    <table class="services-table"><thead><tr><th>#</th><th>Name</th><th>Role</th><th>Service</th><th>Trial?</th></tr></thead><tbody id="peopleBody"></tbody></table>
+    <button class="add-row-btn" onclick="addRow('people')">+ Add person</button>
   </div>
 
-  <div class="section-bar">Makeup Services</div>
+  <div class="section-bar">Rehearsal Hair &amp; Makeup <span style="opacity:0.6;font-weight:400;">(if applicable)</span></div>
   <div class="content">
     <div class="timing-strip">
-      <div class="field"><span class="field-label">Makeup Artist / Vendor</span><input class="field-input" id="makeupVendor" type="text" placeholder="Name or company"></div>
-      <div class="field"><span class="field-label">Services Start</span><input class="field-input" id="makeupStart" type="text" placeholder="e.g. 7:00 am"></div>
-      <div class="field"><span class="field-label">Must Be Done By</span><input class="field-input" id="makeupBy" type="text" placeholder="e.g. 12:00 pm"></div>
-      <div class="field"><span class="field-label">Location</span><input class="field-input" id="makeupLoc" type="text" placeholder="Location 1 or 2"></div>
+      <div class="field"><span class="field-label">Date</span><input class="field-input" id="rehDate" type="text" placeholder="e.g. Friday, May 14"></div>
+      <div class="field"><span class="field-label">Location</span><input class="field-input" id="rehLoc" type="text" placeholder="Venue / room or address"></div>
+      <div class="field"><span class="field-label">Services Start</span><input class="field-input" id="rehStart" type="text" placeholder="e.g. 2:00 pm"></div>
+      <div class="field"><span class="field-label">Must Be Done By</span><input class="field-input" id="rehBy" type="text" placeholder="e.g. 4:30 pm"></div>
     </div>
-    <table class="services-table"><thead><tr><th>#</th><th>Name</th><th>Role</th><th>Style / Notes</th><th>Trial?</th><th>Location</th></tr></thead><tbody id="makeupBody"></tbody></table>
-    <button class="add-row-btn" onclick="addRow('makeup')">+ Add person</button>
-    <div class="spacer"></div>
-    <div class="notes-wrap"><span class="notes-label">Makeup Notes</span><div class="notes-box"><textarea id="makeupNotes" rows="2" placeholder="Vendor instructions, skin prep, allergies, special requests..."></textarea></div></div>
+    <table class="services-table"><thead><tr><th>#</th><th>Name</th><th>Service</th></tr></thead><tbody id="rehBody"></tbody></table>
+    <button class="add-row-btn" id="rehAdd" onclick="addRow('reh')">+ Add person</button>
   </div>
 
   <div class="section-bar">Additional Services</div>
   <div class="content">
     <p style="font-family:var(--font-body);font-size:11px;color:rgba(74,74,74,0.55);margin-bottom:16px;">Touch-ups, extensions, airbrush, trials, or any service outside the standard schedule above.</p>
-    <table class="services-table"><thead><tr><th>#</th><th>Name</th><th>Role</th><th>Service Type</th><th>Timing</th><th>Location</th><th>Notes</th></tr></thead><tbody id="addlBody"></tbody></table>
+    <table class="services-table"><thead><tr><th>#</th><th>Name</th><th>Role</th><th>Service Type</th><th>Timing</th><th>Notes</th></tr></thead><tbody id="addlBody"></tbody></table>
     <button class="add-row-btn" onclick="addRow('addl')">+ Add service</button>
     <div class="spacer"></div>
     <div class="notes-wrap"><span class="notes-label">Additional Service Notes</span><div class="notes-box"><textarea id="addlNotes" rows="2" placeholder="Extended hours, touch-up kit left on site, end-of-night touch-ups..."></textarea></div></div>
-  </div>
-
-  <div class="section-bar">COJ Notes / Action Items</div>
-  <div class="content">
-    <div class="notes-wrap"><span class="notes-label">Action Items &amp; Follow-Up</span><div class="notes-box"><textarea id="actionItems" rows="3" placeholder="Outstanding decisions, vendor confirmations needed, items to confirm, final details..."></textarea></div></div>
-    <div class="spacer-sm"></div>
-    <div class="notes-wrap"><span class="notes-label">Overall Notes</span><div class="notes-box"><textarea id="overallNotes" rows="3" placeholder="General notes, client preferences, special considerations..."></textarea></div></div>
   </div>
 
   <div id="saveStatus" style="text-align:center;font-family:var(--font-body);font-size:11px;color:rgba(74,74,74,0.5);padding:8px 0 0;min-height:16px;"></div>
@@ -180,9 +158,10 @@
 
 <script>
 const ROLES = ['Bride','Bridesmaid','Mother of the Bride','Mother of the Groom','Flower Girl','Guest'];
+const SERVICES = ['Hair & Makeup','Hair only','Makeup only'];
 const TRIAL = ['Yes','No','TBD'];
 const ADDL = ['Touch-Up','Extensions','Airbrush','Trial - Hair','Trial - Makeup','Extended Service','Other'];
-let hc=0, mc=0, ac=0;
+let pc=0, ac=0, rc=0;
 
 function mkSel(opts) {
   const s = document.createElement('select'); s.className='tbl-select';
@@ -198,42 +177,51 @@ function td(el){const t=document.createElement('td');t.appendChild(el);return t;
 
 function addRow(type) {
   const tr = document.createElement('tr');
-  if (type==='hair') {
-    hc++; tr.innerHTML='<td>'+hc+'</td>';
-    [mkInp('Full name'),mkSel(ROLES),mkInp('Style notes'),mkSel(TRIAL),mkInp('Loc 1 or 2')].forEach(el=>tr.appendChild(td(el)));
-    document.getElementById('hairBody').appendChild(tr);
-  } else if (type==='makeup') {
-    mc++; tr.innerHTML='<td>'+mc+'</td>';
-    [mkInp('Full name'),mkSel(ROLES),mkInp('Style notes'),mkSel(TRIAL),mkInp('Loc 1 or 2')].forEach(el=>tr.appendChild(td(el)));
-    document.getElementById('makeupBody').appendChild(tr);
+  if (type==='people') {
+    pc++; tr.innerHTML='<td>'+pc+'</td>';
+    [mkInp('Full name'),mkSel(ROLES),mkSel(SERVICES),mkSel(TRIAL)].forEach(el=>tr.appendChild(td(el)));
+    document.getElementById('peopleBody').appendChild(tr);
+  } else if (type==='reh') {
+    if (rc>=3) return;
+    rc++; tr.innerHTML='<td>'+rc+'</td>';
+    [mkInp('Full name'),mkSel(SERVICES)].forEach(el=>tr.appendChild(td(el)));
+    document.getElementById('rehBody').appendChild(tr);
+    if (rc>=3) document.getElementById('rehAdd').style.display='none';
   } else {
     ac++; tr.innerHTML='<td>'+ac+'</td>';
-    [mkInp('Full name'),mkSel(ROLES),mkSel(ADDL),mkInp('e.g. 4:00 pm'),mkInp('Loc 1 or 2'),mkInp('Notes')].forEach(el=>tr.appendChild(td(el)));
+    [mkInp('Full name'),mkSel(ROLES),mkSel(ADDL),mkInp('e.g. 4:00 pm'),mkInp('Notes')].forEach(el=>tr.appendChild(td(el)));
     document.getElementById('addlBody').appendChild(tr);
   }
   updateStats();
 }
 
 function updateStats() {
-  const hNames=new Set(), mNames=new Set();
-  document.querySelectorAll('#hairBody tr').forEach(r=>{const i=r.querySelectorAll('input')[0];if(i&&i.value.trim())hNames.add(i.value.trim().toLowerCase());});
-  document.querySelectorAll('#makeupBody tr').forEach(r=>{const i=r.querySelectorAll('input')[0];if(i&&i.value.trim())mNames.add(i.value.trim().toLowerCase());});
-  let both=0; hNames.forEach(n=>{if(mNames.has(n))both++;});
+  let both=0, hair=0, makeup=0, total=0;
+  document.querySelectorAll('#peopleBody tr').forEach(r=>{
+    const name=r.querySelector('input'); const svc=r.querySelector('select:nth-of-type(1)');
+    const sels=r.querySelectorAll('select'); const s=sels[1]?sels[1].value:'';
+    if(name && name.value.trim()){
+      total++;
+      if(s==='Hair & Makeup')both++; else if(s==='Hair only')hair++; else if(s==='Makeup only')makeup++;
+    }
+  });
   let aCount=0; document.querySelectorAll('#addlBody tr').forEach(r=>{const i=r.querySelectorAll('input')[0];if(i&&i.value.trim())aCount++;});
-  const all=new Set([...hNames,...mNames]);
-  document.getElementById('statHair').textContent=hNames.size;
-  document.getElementById('statMakeup').textContent=mNames.size;
+  let rCount=0; document.querySelectorAll('#rehBody tr').forEach(r=>{const i=r.querySelector('input');if(i&&i.value.trim())rCount++;});
+  document.getElementById('statRehearsal').textContent=rCount;
   document.getElementById('statBoth').textContent=both;
+  document.getElementById('statHair').textContent=hair;
+  document.getElementById('statMakeup').textContent=makeup;
   document.getElementById('statAdditional').textContent=aCount;
-  document.getElementById('statTotal').textContent=all.size;
+  document.getElementById('statTotal').textContent=total;
 }
 
 function clearAll() {
   if(!confirm('Clear all entries?')) return;
-  ['hairBody','makeupBody','addlBody'].forEach(id=>document.getElementById(id).innerHTML='');
-  hc=0; mc=0; ac=0;
+  ['peopleBody','rehBody','addlBody'].forEach(id=>document.getElementById(id).innerHTML='');
+  pc=0; ac=0; rc=0; document.getElementById('rehAdd').style.display='';
   document.querySelectorAll('input[type=text]').forEach(i=>i.value='');
   document.querySelectorAll('textarea').forEach(t=>t.value='');
+  addRow('people'); addRow('reh'); addRow('addl');
   updateStats();
 }
 
@@ -263,41 +251,36 @@ function collectTable(bodyId) {
 }
 
 function collectFormData() {
-  const hairRows = collectTable('hairBody');
-  const makeupRows = collectTable('makeupBody');
+  const peopleRows = collectTable('peopleBody');
   const addlRows = collectTable('addlBody');
+  const rehRows = collectTable('rehBody');
 
   // Best-effort summary strings for the named Notion columns (readability only —
-  // Raw JSON below is always the source of truth on reload).
-  const allNames = [...hairRows, ...makeupRows].map(r => r[0]).filter(n => n && n.trim());
-  const partyMembers = [...new Set(allNames)].join(', ');
+  // the structured data below is always the source of truth on reload).
+  const partyMembers = peopleRows.map(r => r[0]).filter(n => n && n.trim()).join(', ');
   const loc1Summary = [val('loc1Venue'), val('loc1Address')].filter(Boolean).join(' — ');
-  const loc2Summary = [val('loc2Venue'), val('loc2Address')].filter(Boolean).join(' — ');
 
   return {
-    // structured data (this is what gets restored on load)
     locations: {
-      loc1: { venue: val('loc1Venue'), address: val('loc1Address'), start: val('loc1Start'), by: val('loc1By'), notes: val('loc1Notes') },
-      loc2: { venue: val('loc2Venue'), address: val('loc2Address'), start: val('loc2Start'), by: val('loc2By'), notes: val('loc2Notes') }
+      loc1: { venue: val('loc1Venue'), address: val('loc1Address'), start: val('loc1Start'), by: val('loc1By'), notes: val('loc1Notes') }
     },
-    hair: { vendor: val('hairVendor'), start: val('hairStart'), by: val('hairBy'), loc: val('hairLoc'), notes: val('hairNotes'), rows: hairRows },
-    makeup: { vendor: val('makeupVendor'), start: val('makeupStart'), by: val('makeupBy'), loc: val('makeupLoc'), notes: val('makeupNotes'), rows: makeupRows },
+    vendor: val('vendor'),
+    // each row: [name, role, service, trial]
+    people: { rows: peopleRows },
+    rehearsal: { date: val('rehDate'), location: val('rehLoc'), start: val('rehStart'), by: val('rehBy'), rows: rehRows },
     additional: { notes: val('addlNotes'), rows: addlRows },
-    actionItems: val('actionItems'),
-    overallNotes: val('overallNotes'),
-    // named-field summaries, for readability directly in Notion
     gettingReadyLocationBride: loc1Summary,
-    gettingReadyLocationBridesmaids: loc2Summary,
+    gettingReadyLocationBridesmaids: '',
     partyMembers: partyMembers,
-    gettingReadyStartTime: val('hairStart') || val('makeupStart'),
-    ceremonyTime: val('hairBy') || val('makeupBy'),
-    additionalNotes: [val('actionItems'), val('overallNotes')].filter(Boolean).join(' | ')
+    gettingReadyStartTime: val('loc1Start'),
+    ceremonyTime: val('loc1By'),
+    additionalNotes: [val('loc1Notes'), val('addlNotes')].filter(Boolean).join(' | ')
   };
 }
 
 function rebuildTable(type, bodyId, rows) {
   document.getElementById(bodyId).innerHTML = '';
-  if (type === 'hair') hc = 0; else if (type === 'makeup') mc = 0; else ac = 0;
+  if (type === 'people') pc = 0; else if (type === 'reh') { rc = 0; document.getElementById('rehAdd').style.display=''; } else ac = 0;
   if (!rows || rows.length === 0) { addRow(type); return; }
   rows.forEach(r => {
     addRow(type);
@@ -307,27 +290,53 @@ function rebuildTable(type, bodyId, rows) {
   });
 }
 
+// Older saves used separate hair / makeup lists: [name, role, style, trial, loc].
+// Merge them into one list by name, setting the Service choice.
+function mergeLegacyRows(hairRows, makeupRows) {
+  const map = new Map();
+  const add = (rows, kind) => (rows || []).forEach(r => {
+    const name = (r[0] || '').trim(); if (!name) return;
+    const key = name.toLowerCase();
+    if (!map.has(key)) map.set(key, { name: name, role: r[1] || '', trial: r[3] || '', hair: false, makeup: false });
+    map.get(key)[kind] = true;
+  });
+  add(hairRows, 'hair'); add(makeupRows, 'makeup');
+  return [...map.values()].map(p => [p.name, p.role, p.hair && p.makeup ? 'Hair & Makeup' : (p.hair ? 'Hair only' : 'Makeup only'), p.trial]);
+}
+
 function applyFormData(data) {
   if (!data) return;
   if (data.locations) {
     const l1 = data.locations.loc1 || {}, l2 = data.locations.loc2 || {};
     setVal('loc1Venue', l1.venue); setVal('loc1Address', l1.address); setVal('loc1Start', l1.start); setVal('loc1By', l1.by); setVal('loc1Notes', l1.notes);
-    setVal('loc2Venue', l2.venue); setVal('loc2Address', l2.address); setVal('loc2Start', l2.start); setVal('loc2By', l2.by); setVal('loc2Notes', l2.notes);
+    // older saves with a second location: keep it in the notes
+    if (l2.venue || l2.address) {
+      const extra = 'Location 2: ' + [l2.venue, l2.address].filter(Boolean).join(' — ');
+      setVal('loc1Notes', [l1.notes, extra].filter(Boolean).join(' | '));
+    }
   }
-  if (data.hair) {
-    setVal('hairVendor', data.hair.vendor); setVal('hairStart', data.hair.start); setVal('hairBy', data.hair.by); setVal('hairLoc', data.hair.loc); setVal('hairNotes', data.hair.notes);
-    rebuildTable('hair', 'hairBody', data.hair.rows);
+  if (data.people) {
+    setVal('vendor', data.vendor);
+    rebuildTable('people', 'peopleBody', data.people.rows);
+  } else if (data.hair || data.makeup) {
+    const hv = data.hair && data.hair.vendor, mv = data.makeup && data.makeup.vendor;
+    setVal('vendor', [hv, mv].filter((v, i, a) => v && a.indexOf(v) === i).join(' / '));
+    rebuildTable('people', 'peopleBody', mergeLegacyRows(data.hair && data.hair.rows, data.makeup && data.makeup.rows));
   }
-  if (data.makeup) {
-    setVal('makeupVendor', data.makeup.vendor); setVal('makeupStart', data.makeup.start); setVal('makeupBy', data.makeup.by); setVal('makeupLoc', data.makeup.loc); setVal('makeupNotes', data.makeup.notes);
-    rebuildTable('makeup', 'makeupBody', data.makeup.rows);
-  }
+  if (data.rehearsal) {
+    setVal('rehDate', data.rehearsal.date); setVal('rehLoc', data.rehearsal.location); setVal('rehStart', data.rehearsal.start); setVal('rehBy', data.rehearsal.by);
+    rebuildTable('reh', 'rehBody', (data.rehearsal.rows || []).slice(0, 3));
+  } else { rebuildTable('reh', 'rehBody', []); }
   if (data.additional) {
     setVal('addlNotes', data.additional.notes);
-    rebuildTable('addl', 'addlBody', data.additional.rows);
+    // older addl rows had a Location column (index 4) before Notes; drop it
+    let rows = data.additional.rows;
+    if (rows && rows.length && rows[0].length === 6) rows = rows.map(r => [r[0], r[1], r[2], r[3], r[5]]);
+    rebuildTable('addl', 'addlBody', rows);
   }
-  setVal('actionItems', data.actionItems);
-  setVal('overallNotes', data.overallNotes);
+  // older saves had separate COJ notes boxes; keep their text in the additional notes
+  const oldNotes = [data.actionItems, data.overallNotes].filter(Boolean).join(' | ');
+  if (oldNotes) setVal('addlNotes', [val('addlNotes'), oldNotes].filter(Boolean).join(' | '));
   document.querySelectorAll('textarea').forEach(ta => { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; });
   updateStats();
 }
@@ -381,12 +390,12 @@ document.addEventListener('DOMContentLoaded',()=>{
   if (clientId) {
     loadData().then(() => {
       // ensure at least one empty row shows even if no saved data existed
-      if (document.getElementById('hairBody').children.length === 0) addRow('hair');
-      if (document.getElementById('makeupBody').children.length === 0) addRow('makeup');
+      if (document.getElementById('peopleBody').children.length === 0) addRow('people');
+      if (document.getElementById('rehBody').children.length === 0) addRow('reh');
       if (document.getElementById('addlBody').children.length === 0) addRow('addl');
     });
   } else {
-    addRow('hair'); addRow('makeup'); addRow('addl');
+    addRow('people'); addRow('reh'); addRow('addl');
     setStatus('Tip: open this form using your personal portal link so your info saves automatically.');
   }
 });
