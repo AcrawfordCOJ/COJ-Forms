@@ -121,7 +121,7 @@
 
     <table class="services-table">
       <thead>
-        <tr><th>#</th><th>Name</th><th>Pronouns</th><th>Role</th><th>Standing With</th><th>Phone</th><th>Email</th><th>Attire / Size Notes</th></tr>
+        <tr><th>#</th><th>Name</th><th>Pronouns</th><th>Role</th><th>Standing With</th><th>Phone</th><th>Email</th></tr>
       </thead>
       <tbody id="wpBody"></tbody>
     </table>
@@ -178,8 +178,7 @@ function addRow(prefill) {
   const sideS = mkSel(SIDES);
   const phoneI = mkInp('Phone');
   const emailI = mkInp('Email');
-  const attireI = mkInp('Size, notes');
-  [nameI, pronI, roleS, sideS, phoneI, emailI, attireI].forEach(el => tr.appendChild(td(el)));
+  [nameI, pronI, roleS, sideS, phoneI, emailI].forEach(el => tr.appendChild(td(el)));
   document.getElementById('wpBody').appendChild(tr);
   if (prefill) {
     nameI.value = prefill.name || '';
@@ -188,7 +187,6 @@ function addRow(prefill) {
     sideS.value = prefill.side || '';
     phoneI.value = prefill.phone || '';
     emailI.value = prefill.email || '';
-    attireI.value = prefill.attire || '';
   }
 }
 
@@ -217,7 +215,7 @@ function collectFormData() {
     const inputs = tr.querySelectorAll('input, select');
     rows.push({
       name: inputs[0].value, pronouns: inputs[1].value, role: inputs[2].value, side: inputs[3].value,
-      phone: inputs[4].value, email: inputs[5].value, attire: inputs[6].value
+      phone: inputs[4].value, email: inputs[5].value
     });
   });
   const couple = document.getElementById('coupleNames').textContent.trim();
